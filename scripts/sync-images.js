@@ -1,7 +1,7 @@
 const fs = require('fs')
 const path = require('path')
 
-const sourceDir = path.join(__dirname, '../../image')
+const sourceDir = path.join(__dirname, '../image')
 const destDir = path.join(__dirname, '../public/images')
 const manifestPath = path.join(__dirname, '../data/imageManifest.json')
 

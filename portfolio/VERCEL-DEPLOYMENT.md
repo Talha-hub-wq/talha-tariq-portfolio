@@ -48,8 +48,14 @@ Before starting, ensure you have:
 ### Step 3: Configure Project
 
 1. **Project Name**: `talha-tariq-portfolio` (auto-filled)
-2. **Framework Preset**: `Next.js` (auto-detected)
-3. **Root Directory**: `.` (leave as is)
+2. **Framework Preset**: `Next.js` (auto-detected after root directory is set)
+3. **Root Directory**: Click **Edit** → set to `portfolio` → **Continue**
+
+   > **Important:** The Next.js app is inside the `portfolio/` folder, not the repo root.
+   > If Root Directory is `.`, the site will deploy but show **404 NOT_FOUND**.
+
+4. **Build Command**: `npm run build` (default — leave as is)
+5. **Output Directory**: `.next` (default — leave as is)
 
 ### Step 4: Add Environment Variables
 
