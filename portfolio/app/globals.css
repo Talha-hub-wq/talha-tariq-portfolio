@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FFFBF7;
+  color: #4A3329;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #E8DFD0;
+  color: #5C4033;
+}
+
+@layer components {
+  .section-container {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-20 md:py-28;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-brown-600 text-cream px-6 py-3 rounded-lg font-semibold
+      transition-all duration-300 hover:bg-brown-700 hover:shadow-card hover:-translate-y-0.5
+      focus:outline-none focus:ring-2 focus:ring-brown-400 focus:ring-offset-2 focus:ring-offset-cream;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 border-2 border-brown-400 text-brown-600 px-6 py-3 rounded-lg
+      font-semibold transition-all duration-300 hover:bg-beige-100 hover:border-brown-500 hover:-translate-y-0.5
+      focus:outline-none focus:ring-2 focus:ring-brown-300 focus:ring-offset-2 focus:ring-offset-cream;
+  }
+
+  .card-premium {
+    @apply bg-white border border-beige-200 rounded-2xl p-6 shadow-soft
+      transition-all duration-300 hover:shadow-card hover:border-beige-300;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-beige-50 border border-beige-300 rounded-xl text-brown-700
+      placeholder:text-stone-400 transition-all duration-200 text-base
+      focus:outline-none focus:border-brown-400 focus:ring-2 focus:ring-brown-200 focus:bg-white;
+  }
+
+  .tech-badge {
+    @apply px-3 py-1 text-xs font-medium rounded-full bg-beige-100 text-brown-600 border border-beige-300
+      transition-colors duration-200 hover:bg-beige-200;
+  }
+
+  .section-number {
+    @apply text-brown-400 font-mono text-sm tracking-wider;
+  }
+}
+
+textarea.input-field {
+  resize: vertical;
+  min-height: 140px;
+  font-family: inherit;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F5F0E8;
+}
+::-webkit-scrollbar-thumb {
+  background: #D4C4B0;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B8956A;
+}

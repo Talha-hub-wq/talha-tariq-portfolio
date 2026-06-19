@@ -1,0 +1,292 @@
+﻿TALHA TARIQ AI Engineer
+talhatariqit.99@gmail.com 03156996186 Sector I-10/2 Islamabad
+https://www.linkedin.com/in/talha-tariq-234ba2303/ github.com/Talha-hub-wq
+Profile
+Driven by AI and automation, I design intelligent systems that transform education, recruitment, and enterprise
+workflows. Built an AI-based Student Career & Job Recommendation platform (NTDP) enabling career counseling,
+automated course assignment, project generation, AI interviews, resume creation, and recruiter-driven job matching.
+Developed an Enterprise Knowledge-base RAG Chatbot to securely retrieve insights from confidential data,
+improving knowledge access and reducing support overhead. Created a BDD Test Scenario Generator leveraging
+Azure AI Search and GPT to automate conversion of Excel test cases into reusable BDD scenarios, accelerating test
+automation readiness. Skilled in Python, FastAPI, modern ML frameworks, and scalable AI system design.
+Professional Experience
+08/2025 ΓÇô Present Junior Data Scientist & AI/ML Engineer at Convo
+Islamabad,Pakistan Multi-LLM RAG Embedding Evaluation System
+Tech Stack: Python, FastAPI, PostgreSQL, pgvector, SQLAlchemy, OpenAI API, Google
+Gemini API, Hugging Face (sentence-transformers), Docker
+Description: Built a RAG evaluation platform that ingests documents, generates
+embeddings with five embedding models, and compares their retrieval quality side-by-
+side using hybrid search and vector similarity on a shared document corpus.
+Key Contributions:
+Designed a FastAPI backend with async document ingestion, semantic recursive
+ΓÇó
+chunking, and multi-provider embedding generation (OpenAI, Gemini, BGE-M3, E5
+Multilingual, Jina v3).
+Implemented separate pgvector tables per embedding model and stored chunk-level
+ΓÇó
+vectors with metadata for isolated, comparable retrieval across providers.
+Built a 5-way parallel retrieval pipeline combining semantic search (cosine similarity),
+ΓÇó
+keyword overlap, and Reciprocal Rank Fusion (RRF), with optional cross-encoder
+reranking.
+Integrated cloud (OpenAI, Gemini) and local (BGE, E5, Jina) embedding services
+ΓÇó
+through a unified provider registry, with Hugging Face model caching and in-memory
+reuse.
+Developed query APIs that run retrieval across all five embedding models and return
+ΓÇó
+per-provider results plus a cross-model retrieval leaderboard.
+Added backfill, preload, and migration scripts to manage embedding storage, recover
+ΓÇó
+partial ingestions, and keep vector dimensions aligned across providers.
+MediaPipe Face & Body Landmark Detection Platform
+Tech Stack: Python, FastAPI, Uvicorn, WebSockets, MediaPipe Tasks API (Face
+Landmarker, Pose Landmarker, Hand Landmarker, Holistic Landmarker, Blaze Face
+Detector), OpenCV, NumPy, python-multipart
+Description: Built a real-time and batch computer-vision service that runs Google╩╝s pre-
+trained MediaPipe models to extract 478-point 3D facial landmarks, optional ARKit-style
+blendshapes, body pose (33 keypoints), and hand landmarks from images or video
+frames. The system exposes a dual-server architectureΓÇöREST for image upload and
+JSON export, WebSocket for JPEG frame streamingΓÇöwith local OpenCV webcam demos,
+facial-state inference (blink, mouth open, head direction), hand-activity tracking, and
+auto-downloaded model assets for offline CPU inference.
+Key Contributions:
+
+================================================================================
+
+Designed a dual-process FastAPI deployment (run.py ) with REST on port 8000
+ΓÇó
+(POST /detect-face, health, static demo) and a WebSocket service on port 8001
+(/stream) for real-time landmark JSON from binary JPEG frames.
+Integrated official MediaPipe Tasks models (Face, Pose, Hand, Holistic, Blaze Face) via a
+ΓÇó
+model catalog that auto-downloads .task / .tflite assets from Google Cloud Storage into
+models/, with optional FACE_LANDMARKER_MODEL_PATH override.
+Implemented FaceLandmarkerService (IMAGE mode, up to 4 faces) for REST uploads
+ΓÇó
+and VideoLandmarkerSession (VIDEO mode, tracked timestamps) for streaming and
+webcam pipelines, with thread-safe lazy initialization.
+Built a structured JSON serialization layer that maps raw landmarks into grouped
+ΓÇó
+facial regions (eyes, brows, nose, lips, outline), key feature points, blendshape scores,
+and per-frame movement states via FacialMotionTracker and HandActivityTracker.
+Added facial-state analysis using geometry (EAR ratios, mouth distance) and
+ΓÇó
+blendshape thresholds to infer blink, mouth open, and head direction, surfaced in API
+responses and on-screen status overlays.
+Extended body tracking with PoseVideoSession and HandVideoSession for shoulders,
+ΓÇó
+elbows, wrists, and finger landmarks, wired into webcam (full vs face-only modes) and
+live (holistic vs full multi-pipeline modes).
+Developed visualization utilitiesΓÇöfeature-highlight overlays, tessellation/contour
+ΓÇó
+drawing, Holistic-style pose/hand skeleton renderingΓÇöand optional base64 annotated
+PNG output on the REST endpoint.
+Delivered a browser demo (static/demo.html) that captures webcam frames, encodes
+ΓÇó
+JPEG, streams to the WebSocket server, and displays live face/landmark counts for
+end-to-end testing without custom client code.
+MCP Desktop Assistant - Production AI Control Server
+Tech Stack: Python 3.8+, FastMCP, OpenAI API, PostgreSQL (optional), psutil, tiktoken,
+asyncio, Hugging Face (tiktoken), Model Context Protocol v1.27.0
+Description: Built a production-grade Model Context Protocol (MCP) STDIO server that
+enables Claude Desktop and custom OpenAI-powered chat interfaces to safely interact
+with local computers through 15+ tools, featuring dual-architecture support (Claude
+Desktop via STDIO + OpenAI LLM integration), comprehensive security validation, and
+intelligent tool-call parsing with automatic execution.
+Key Contributions:
+Designed FastMCP-based STDIO server with automatic tool registration using
+ΓÇó
+@mcp.tool() decorators, enabling seamless Claude Desktop integration without HTTP
+overhead.
+Implemented dual-LLM architecture: native Claude Desktop communication via STDIO
+ΓÇó
+protocol + custom async OpenAI chat interface with GPT-4o/GPT-4o-mini support,
+operating independently on the same MCP server.
+Built 15+ production-ready tools across five categories (4 filesystem operations, 4 app
+ΓÇó
+launchers, 4 terminal/git commands, 3+ system monitors) with full async/await
+support and comprehensive error handling.
+Developed intelligent tool-call parsing system that extracts <TOOL_CALL> blocks from
+ΓÇó
+LLM responses, validates JSON parameters, executes tools synchronously, and
+substitutes results back into narrative responses.
+Engineered multi-layer security system: path allowlisting
+ΓÇó
+(Home/Desktop/Documents/Downloads), file size limits (10MB), command
+allowlisting, subprocess hardening (no shell=True), input validation regex, 30-second
+script timeouts, and Python-file-only execution.
+Created async OpenAI client wrapper with streaming support, token counting via
+ΓÇó
+tiktoken, model switching, temperature control, and automatic cost estimation
+($0.00015/1K input for GPT-4o-mini).
+Implemented conversation management with multi-turn history tracking, automatic
+ΓÇó
+context preservation across tool calls, and per-session cost tracking with token
+estimation.
+
+================================================================================
+
+Built comprehensive project structure with modular tool organization
+ΓÇó
+(filesystem_tools, app_tools, terminal_tools, system_tools), centralized config system,
+reusable security validators, and environment-based configuration (.env support).
+Daily AI News Automation & Aggregation Platform
+Tech Stack: Python, Flask, OpenAI API, NewsAPI, HackerNews API, Google Custom
+Search, Render, GitHub Actions, SMTP, HTML/CSS
+Description: Developed an intelligent news aggregation and summarization platform
+that automatically fetches, curates, and delivers daily AI and tech news to users through
+personalized HTML emails with AI-powered summaries.
+Key Contributions:
+Built a multi-source news aggregation system that fetches AI news from 4 diverse
+ΓÇó
+sources (NewsAPI, HackerNews, Google Custom Search, Twitter/Nitter) and
+consolidates them into a single daily digest.
+Implemented AI-powered content summarization using OpenAI's GPT-3.5-turbo LLM to
+ΓÇó
+automatically condense articles into concise 2-3 sentence summaries, improving
+readability and engagement.
+Designed a Flask-based REST API with production-grade WSGI server (Gunicorn)
+ΓÇó
+featuring health check endpoints, HTTP trigger capabilities, and log retrieval for
+monitoring and diagnostics.
+Implemented automated workflow orchestration using GitHub Actions for scheduled
+ΓÇó
+daily news delivery (2:30 PM PKT) with retry logic, timeout handling, and keep-alive
+pings every 1 minute to prevent service dormancy on free Render tier.
+Created responsive HTML email templates with section-based organization (AI News,
+ΓÇó
+World News, HackerNews Tech Stories, Twitter Trends) featuring clickable links, source
+attribution, and professional styling.
+Developed modular Python architecture with separate scrapers for each news source,
+ΓÇó
+extensible summarizer module, and configurable email system supporting SMTP with
+Gmail authentication and environment-based configuration management.
+Deployed production application on Render free tier with auto-redeployment on Git
+ΓÇó
+push, environment variable management, and comprehensive error handling with
+graceful fallbacks when individual data sources fail
+AI-Based Student Career & Job Recommendation System (NTDP)
+Tech Stack: Python, FastAPI, Machine Learning, NLP, LLMs, SQL
+Description: Developed an AI-driven platform to guide students through end-to-end
+career counseling, skill development, and job placement using intelligent
+recommendation and automation.
+Key Contributions:
+Built an AI-based student journey that analyzed profiles and interests to recommend
+ΓÇó
+suitable career paths and auto-assign relevant courses.
+Implemented automated project generation, AI-driven interviews, and dynamic
+ΓÇó
+resume creation for students.
+Designed a recruiter journey where AI matched student profiles with suitable job
+ΓÇó
+opportunities, improving placement efficiency and accuracy.
+BDD Test Scenario Generator (Azure + GPT)
+Tech Stack: Python, Azure AI Search, GPT, Automation Frameworks
+Description:Implemented an automated solution to convert manual Excel test cases into
+BDD scenarios, accelerating test automation readiness.
+Key Contributions:
+Automated conversion of Excel-based test cases into Gherkin BDD scenarios using GPT
+ΓÇó
+and Azure AI Search.
+Reused existing step definitions, test frameworks, and page objects to avoid
+ΓÇó
+duplication.
+
+================================================================================
+
+Reduced manual QA effort and improved consistency and speed of test automation
+ΓÇó
+pipelines.
+BERT Essay Evaluator
+Tech Stack: Python, BERT, Transformers, NLP, FastAPI
+Description:Trained a large-scale BERT-based essay evaluation system to automatically
+assess student writing quality with consistent and explainable scoring.
+Key Contributions:
+Trained a BERT model on 500,000+ high-quality essays for automated essay
+ΓÇó
+evaluation.
+Implemented rubric-based scoring covering grammar, coherence, structure, and
+ΓÇó
+vocabulary.
+Generated detailed feedback and scoring outputs, enabling scalable and accurate
+ΓÇó
+essay assessment while reducing manual grading workload
+Vectorless RAG System (PageIndex)
+Tech Stack: Python, LLMs (GPT), PyMuPDF, Agent Frameworks
+Description: Implemented a reasoning-based, vectorless RAG system that transforms
+documents into hierarchical structures and enables intelligent retrieval without
+embeddings or vector databases.
+Key Contributions:
+Designed and built a pipeline to convert PDFs into structured tree-based
+ΓÇó
+representations (TOC + summaries) using LLMs
+.Implemented agent-based reasoning to navigate document structure and retrieve
+ΓÇó
+context-aware sections instead of chunk-based search.
+Eliminated dependency on vector databases by leveraging LLM-driven semantic
+ΓÇó
+understanding and tree traversal.
+Optimized retrieval by fetching only relevant page ranges, reducing token usage and
+ΓÇó
+improving response latency.
+Enhanced explainability by providing page-level references and reasoning paths in
+ΓÇó
+responses.
+Improved overall retrieval accuracy and consistency compared to traditional
+ΓÇó
+embedding-based RAG systems.
+Projects
+1. AI Voice Note Summarizer (FastAPI + OpenAI Whisper)
+Developed an AI-powered API that converts audio recordings into text transcripts and generates summarized notes.
+Enabled multi-language transcription and smart summarization, providing JSON outputs with transcripts,
+summaries, and key points via REST API and Swagger UI. Built using FastAPI, OpenAI Whisper, GPT-3.5, and Python.
+2. AI Resume Builder (FastAPI + GPT-4o)
+Built a minimal FastAPI application that accepts user resume data through OpenAPI interface, generates professional
+resumes using an LLM, renders modern HTML templates via Jinja2, and converts them to PDF using pdfkit. Simplified
+resume creation with automation and instant output generation.
+3. Face Detection System (OpenCV)
+Implemented a real-time face detection system using OpenCV that identifies multiple users╩╝ faces from a live camera
+feed or uploaded images. Detected faces are highlighted with green frames if recognized and red frames if unknown,
+enabling accurate and interactive visual identification.
+4. Enterprise Knowledge-Base RAG Chatbot (FastAPI + RAG + LLMs)
+Developed a secure AI-powered chatbot that enables employees to query confidential enterprise knowledge bases
+using natural language. Implemented Retrieval-Augmented Generation (RAG) to retrieve relevant information from
+company documents and generate accurate, context-aware responses. Built using Python, FastAPI, Embeddings,
+Vector Databases, and Large Language Models (LLMs), significantly improving internal knowledge accessibility and
+reducing manual support efforts.
+
+================================================================================
+
+5. YouTube Transcript RAG Knowledge-Base Chatbot (FastAPI + LangChain + Supabase)
+Built an intelligent RAG-based chatbot that converts YouTube video transcripts into a searchable knowledge base
+and provides accurate answers to user queries. Integrated the YouTube Transcript API for automated transcript
+extraction, implemented text chunking and embedding generation, and stored vectors in Supabase for semantic
+search. Combined retrieved transcript content with LLM reasoning to deliver context-aware responses and efficient
+knowledge extraction from video content.
+Courses
+International Certificate at Data Analytic
+Information Technology Specialist (Certiport) America
+Completed hands-on training in data collection, cleaning, and analysis using Python. Worked extensively with NumPy,
+Pandas, and Matplotlib for data manipulation and visualization. Built and evaluated machine learning models
+including regression, classification, and SVM using Scikit-learn, focusing on data-driven insights and predictive
+analysis.
+Education
+08/2020 ΓÇô 08/2024 Bachlor in science at Data Science
+Okara,Pakistan University Of Okara
+Skills
+Programming Language AI & Machine Learning
+Python Machine Learning Fundamentals, Bert Transformer,
+LLMs Integration (GPT), Embedding Models(Open
+APIs & Backend Source & Closed Source) with Dimension , AI Agentic,
+FastAPI, OpenAI API, Websocket, API Endpoints Design, RAG, Vectorless Rag, Langchain, Bert Transformer
+Uvicorn, Pydantic Basics, Async Concepts (basic
+understanding) MLOps / Deployment
+Git, Github, Bitbucket, Azure Deploynment, Docker,
+Databases & Retrieval Container, Kubernetes, Git LFS (large model files),
+PostgreSQL, pgvector, Vector Search, Similarity Search, Virtual Environments (venv), Environment Variables
+Metadata Filtering (.env), Render Deployment (basic), Railway
+deploynment , Docker
+
+================================================================================
+
